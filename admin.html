@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Administration Mainframe Control Center | Mwamini</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .dashboard-analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+        .interactive-form-container {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 2rem;
+        }
+        .filter-controls-flexbox {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .management-action-cell {
+            display: flex;
+            gap: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand-title">
+            <span>MWAMINI CORE MANAGEMENT CONSOLE</span>
+        </div>
+        <div style="display: flex; gap: 1rem; align-items: center;">
+            <button id="theme-toggle-node" class="btn btn-secondary" style="padding: 0.5rem 1rem;">Toggle Matrix Theme</button>
+            <button id="session-termination-trigger" class="btn btn-danger" style="padding: 0.5rem 1rem;">Terminate Session</button>
+        </div>
+    </header>
+
+    <div class="admin-layout-shell">
+        <aside class="admin-sidebar-navigation">
+            <button class="tab-switch-btn active-tab-node" data-target-panel="analytics-panel">Dashboard Analytics</button>
+            <button class="tab-switch-btn" data-target-panel="orders-panel">Customer Orders Log</button>
+            <button class="tab-switch-btn" data-target-panel="announcements-panel">Announcements Room Engine</button>
+            <button class="tab-switch-btn" data-target-panel="users-panel">Registered Users Matrix</button>
+        </aside>
+
+        <main class="admin-content-viewport">
+            
+            <div id="analytics-panel" class="admin-panel-node-container">
+                <h2>Logistical Operations Intelligence Dashboard</h2>
+                <p>Real-time compute telemetry parsing database transaction metrics vectors.</p>
+                
+                <div class="dashboard-analytics-grid">
+                    <div class="enterprise-analytics-card">
+                        <div class="enterprise-analytics-value" id="metrics-orders-count">0</div>
+                        <p style="text-transform: uppercase; font-size: 0.75rem; font-weight: 700; tracking: 0.05em;">Total Freight Orders Lodged</p>
+                    </div>
+                    <div class="enterprise-analytics-card">
+                        <div class="enterprise-analytics-value" id="metrics-announcements-count">0</div>
+                        <p style="text-transform: uppercase; font-size: 0.75rem; font-weight: 700; tracking: 0.05em;">Active Channel Broadcasts</p>
+                    </div>
+                    <div class="enterprise-analytics-card">
+                        <div class="enterprise-analytics-value" id="metrics-users-count">0</div>
+                        <p style="text-transform: uppercase; font-size: 0.75rem; font-weight: 700; tracking: 0.05em;">Registered Client Entities</p>
+                    </div>
+                </div>
+
+                <div class="interactive-form-container">
+                    <h3>Operational Analytics Visualization Runway</h3>
+                    <div style="position: relative; width: 100%; height: 300px; background: var(--bg-surface); margin-top: 1rem;">
+                        <canvas id="admin-analytics-chart-canvas"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div id="orders-panel" class="admin-panel-node-container hidden-element-state">
+                <h2>Customer Freight Cargo Manifest Registry</h2>
+                <p>Modify freight line operational workflows and update status vectors across networks.</p>
+
+                <div class="admin-table-wrapper-scroller">
+                    <table class="admin-data-matrix-table">
+                        <thead>
+                            <tr>
+                                <th>Client Operative</th>
+                                <th>Cargo Material Specs</th>
+                                <th>Port Destination Match</th>
+                                <th>Status Routing State</th>
+                                <th>System Operations</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orders-data-matrix-tbody">
+                            <tr><td colspan="5">Polling active registry cargo configurations...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="announcements-panel" class="admin-panel-node-container hidden-element-state">
+                <h2>Announcements Broadcast Management Terminal</h2>
+                <p>Deploy, modify, unpublish, or permanently delete communication waves across client viewports.</p>
+
+                <div class="interactive-form-container">
+                    <h3>Transmit New Communication Signal Payload</h3>
+                    <form id="new-broadcast-compilation-form" style="margin-top: 1rem; display: flex; flex-direction: column; gap: 1.25rem;">
+                        <div class="form-structural-group">
+                            <label>Broadcast Heading / Title String</label>
+                            <input type="text" id="announce-input-title" class="form-input-control" required placeholder="e.g. Critical Global Port Freight Route Dispatches...">
+                        </div>
+                        <div class="form-structural-group">
+                            <label>Signal Detail Content Body</label>
+                            <textarea id="announce-input-content" class="form-input-control" rows="5" required placeholder="Provide structural update explanations here..."></textarea>
+                        </div>
+                        <div class="form-structural-group">
+                            <label>Media Asset Attachment URL String</label>
+                            <input type="url" id="announce-input-image" class="form-input-control" placeholder="https://images.unsplash.com/photo-example-payload">
+                        </div>
+                        <div>
+                            <button type="submit" class="btn btn-primary">Transmit Global Signal Matrix</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="filter-controls-flexbox">
+                    <button class="btn btn-secondary active-tab-node" id="filter-announce-all-btn">All Records</button>
+                    <button class="btn btn-secondary" id="filter-announce-published-btn">Published Only</button>
+                    <button class="btn btn-secondary" id="filter-announce-drafts-btn">Soft Deleted / Archives</button>
+                </div>
+
+                <table class="admin-data-matrix-table">
+                    <thead>
+                        <tr>
+                            <th>Signal Information Title</th>
+                            <th>Chronology Date</th>
+                            <th>Reaction Metrics</th>
+                            <th>Visibility Vector</th>
+                            <th>Execution Controls</th>
+                        </tr>
+                    </thead>
+                    <tbody id="announcements-data-matrix-tbody">
+                        <tr><td colspan="5">Scanning network signal registry array tokens...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="users-panel" class="admin-panel-node-container hidden-element-state">
+                <h2>Registered Identities Security Tracking Ledger</h2>
+                <p>Audit authenticated system profile permissions, dates, and communication authorization records.</p>
+
+                <div class="enterprise-search-bar-wrapper">
+                    <input type="text" id="client-user-search-input" class="form-input-control" placeholder="Filter user records across structural data attributes...">
+                    <button class="btn btn-primary" id="trigger-user-search-btn">Query Registry</button>
+                </div>
+
+                <table class="admin-data-matrix-table">
+                    <thead>
+                        <tr>
+                            <th>Security UUID Key Target</th>
+                            <th>Authorized Profile Account Email</th>
+                            <th>Creation Chronology Date</th>
+                            <th>System Clearance level</th>
+                        </tr>
+                    </thead>
+                    <tbody id="users-data-matrix-tbody">
+                        <tr><td colspan="4">Polling distributed directory user arrays...</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="paginator-navigation-container">
+                    <button class="btn btn-secondary" id="user-paginator-prev-trigger">← Previous Tier</button>
+                    <div id="user-paginator-page-indicator" style="font-weight: 700;">Page Frame: 1 // 1</div>
+                    <button class="btn btn-secondary" id="user-paginator-next-trigger">Next Tier →</button>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <div id="admin-toast-layer" class="system-toast-layer"></div>
+
+    <script>
+        /**
+         * ====================================================================================
+         * MWAMINI ENTERPRISE ADMINISTRATOR CONSOLE NETWORKS CORE SCRIPT PIPELINES
+         * ====================================================================================
+         */
+        const supabase = window.supabase;
+        
+        // Paginated Memory Allocation Metrics States
+        let globalUsersCacheArray = [];
+        let filteredUsersCacheArray = [];
+        let userCurrentPagePointer = 1;
+        const userRowsPerPageConstraint = 8;
+        let activeAnalyticsChartInstance = null;
+
+        document.addEventListener("DOMContentLoaded", async () => {
+            initializeThemeMatrixEngine();
+            setupPanelSwitchingNavigation();
+            
+            const { data: { session } } = await supabase.auth.getSession();
+            if (!session) {
+                window.location.replace("login.html");
+                return;
+            }
+
+            // Fire structural telemetry loops
+            await executeLogisticalDataCompilation();
+            setupAnnouncementDeploymentEngine();
+            setupUserRegistrySearchAndPagination();
+            
+            document.getElementById("session-termination-trigger").addEventListener("click", async () => {
+                await supabase.auth.signOut();
+                window.location.replace("index.html");
+            });
+        });
+
+        function initializeThemeMatrixEngine() {
+            const toggle = document.getElementById("theme-toggle-node");
+            toggle.addEventListener("click", () => {
+                const currentTheme = document.documentElement.getAttribute("data-theme") || "light";
+                const nextTheme = currentTheme === "light" ? "dark" : "light";
+                document.documentElement.setAttribute("data-theme", nextTheme);
+            });
+        }
+
+        function setupPanelSwitchingNavigation() {
+            const tabButtons = document.querySelectorAll(".tab-switch-btn");
+            tabButtons.forEach(btn => {
+                btn.addEventListener("click", (e) => {
+                    tabButtons.forEach(b => b.classList.remove("active-tab-node"));
+                    document.querySelectorAll(".admin-panel-node-container").forEach(p => p.classList.add("hidden-element-state"));
+                    
+                    btn.classList.add("active-tab-node");
+                    const targetPanelId = btn.getAttribute("data-target-panel");
+                    document.getElementById(targetPanelId).classList.remove("hidden-element-state");
+                });
+            });
+        }
+
+        async function executeLogisticalDataCompilation() {
+            try {
+                // Compile metrics calculations
+                const { data: oData } = await supabase.from('orders').select('id, created_at, status');
+                const { data: aData } = await supabase.from('announcements').select('id, is_published, is_soft_deleted');
+                const { data: uData } = await supabase.from('profiles').select('id, email, created_at, role');
+
+                document.getElementById("metrics-orders-count").innerText = oData ? oData.length : 0;
+                document.getElementById("metrics-announcements-count").innerText = aData ? aData.filter(a => a.is_published && !a.is_soft_deleted).length : 0;
+                document.getElementById("metrics-users-count").innerText = uData ? uData.length : 0;
+
+                if (uData) {
+                    globalUsersCacheArray = uData;
+                    filteredUsersCacheArray = [...globalUsersCacheArray];
+                    renderPaginatedUserMatrix();
+                }
+
+                if (oData) {
+                    renderOrdersMatrixTable(oData);
+                    renderAnalyticsChartSystem(oData);
+                }
+
+                if (aData) {
+                    await renderAnnouncementsMatrixTable('all');
+                }
+
+            } catch (err) {
+                triggerAdminToast("Error compiling tracking configuration matrices.");
+            }
+        }
+
+        function renderOrdersMatrixTable(ordersArray) {
+            const tbody = document.getElementById("orders-data-matrix-tbody");
+            tbody.innerHTML = "";
+
+            if (ordersArray.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;">No cargo transactions recorded in database table partitions.</td></tr>`;
+                return;
+            }
+
+            ordersArray.forEach(order => {
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td><strong>${escapeHTML(order.customer_name || 'Operative')}</strong><br><small>${escapeHTML(order.customer_email)}</small></td>
+                    <td><strong>${escapeHTML(order.product_title)}</strong></td>
+                    <td>${escapeHTML(order.location)}</td>
+                    <td>
+                        <select class="form-input-control" onchange="programmaticOrderStatusUpdate('${order.id}', this.value)" style="padding: 0.25rem 0.5rem; width: auto;">
+                            <option value="Pending" ${order.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                            <option value="Processing" ${order.status === 'Processing' ? 'selected' : ''}>Processing</option>
+                            <option value="Delivered" ${order.status === 'Delivered' ? 'selected' : ''}>Delivered</option>
+                            <option value="Archived" ${order.status === 'Archived' ? 'selected' : ''}>Archived</option>
+                        </select>
+                    </td>
+                    <td>
+                        <button class="btn btn-danger" onclick="purgeOrderRecordPermanently('${order.id}')" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">Purge Record</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        window.programmaticOrderStatusUpdate = async (id, statusValue) => {
+            const { error } = await supabase.from('orders').update({ status: statusValue }).eq('id', id);
+            if (!error) {
+                triggerAdminToast(`Order tracking status updated to: ${statusValue}`);
+                executeLogisticalDataCompilation();
+            }
+        };
+
+        window.purgeOrderRecordPermanently = async (id) => {
+            if (!confirm("Confirm catastrophic erase? This permanently purges transaction record tracking entries from logs.")) return;
+            const { error } = await supabase.from('orders').delete().eq('id', id);
+            if (!error) {
+                triggerAdminToast("Record erased from active matrices.");
+                executeLogisticalDataCompilation();
+            }
+        };
+
+        function setupAnnouncementDeploymentEngine() {
+            const form = document.getElementById("new-broadcast-compilation-form");
+            form.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                const title = document.getElementById("announce-input-title").value.trim();
+                const content = document.getElementById("announce-input-content").value.trim();
+                const imageUrl = document.getElementById("announce-input-image").value.trim();
+
+                const { data: { user } } = await supabase.auth.getUser();
+
+                const { error } = await supabase.from('announcements').insert([{
+                    title: title,
+                    content: content,
+                    image_url: imageUrl || null,
+                    author_id: user ? user.id : null,
+                    author_name: 'Mwamini Administration Center',
+                    is_published: true,
+                    is_soft_deleted: false
+                }]);
+
+                if (!error) {
+                    triggerAdminToast("Global communication wave emitted successfully.");
+                    form.reset();
+                    executeLogisticalDataCompilation();
+                } else {
+                    triggerAdminToast("Failed to compile signal packet: " + error.message);
+                }
+            });
+
+            document.getElementById("filter-announce-all-btn").addEventListener("click", () => renderAnnouncementsMatrixTable('all'));
+            document.getElementById("filter-announce-published-btn").addEventListener("click", () => renderAnnouncementsMatrixTable('published'));
+            document.getElementById("filter-announce-drafts-btn").addEventListener("click", () => renderAnnouncementsMatrixTable('soft_deleted'));
+        }
+
+        async function renderAnnouncementsMatrixTable(filterMode) {
+            const tbody = document.getElementById("announcements-data-matrix-tbody");
+            tbody.innerHTML = `<tr><td colspan="5">Polling broadcast directories...</td></tr>`;
+
+            let query = supabase.from('announcements').select('*').order('created_at', { ascending: false });
+            
+            const { data, error } = await query;
+            if (error || !data) {
+                tbody.innerHTML = `<tr><td colspan="5">Error resolving channel links.</td></tr>`;
+                return;
+            }
+
+            let displayArray = data;
+            if (filterMode === 'published') {
+                displayArray = data.filter(a => a.is_published && !a.is_soft_deleted);
+            } else if (filterMode === 'soft_deleted') {
+                displayArray = data.filter(a => a.is_soft_deleted);
+            }
+
+            tbody.innerHTML = "";
+            if (displayArray.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;">No broadcast wave metadata records matched active filters.</td></tr>`;
+                return;
+            }
+
+            displayArray.forEach(item => {
+                const tr = document.createElement("tr");
+                let stateBadge = `<span class="announcement-visibility-badge badge-state-published">Active Signal</span>`;
+                if (item.is_soft_deleted) {
+                    stateBadge = `<span class="announcement-visibility-badge badge-state-archived">Soft Deleted / Hidden</span>`;
+                } else if (!item.is_published) {
+                    stateBadge = `<span class="announcement-visibility-badge badge-state-draft">Draft</span>`;
+                }
+
+                tr.innerHTML = `
+                    <td><strong>${escapeHTML(item.title)}</strong></td>
+                    <td><small>${new Date(item.created_at).toLocaleString()}</small></td>
+                    <td>👍 ${item.likes_cached_count} // 💬 ${item.comments_cached_count}</td>
+                    <td>${stateBadge}</td>
+                    <td class="management-action-cell">
+                        ${item.is_soft_deleted ? 
+                          `<button class="btn btn-success" onclick="restoreAnnouncementSignal('${item.id}')" style="padding:0.25rem 0.5rem; font-size:0.75rem;">Restore</button>` : 
+                          `<button class="btn btn-secondary" onclick="softDeleteAnnouncementSignal('${item.id}')" style="padding:0.25rem 0.5rem; font-size:0.75rem;">Unpublish</button>`
+                        }
+                        <button class="btn btn-danger" onclick="hardPurgeAnnouncementSignal('${item.id}')" style="padding:0.25rem 0.5rem; font-size:0.75rem;">Purge</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        window.softDeleteAnnouncementSignal = async (id) => {
+            const { error } = await supabase.from('announcements').update({ is_soft_deleted: true, is_published: false }).eq('id', id);
+            if (!error) {
+                triggerAdminToast("Signal retracted and hidden from user viewport frames.");
+                executeLogisticalDataCompilation();
+            }
+        };
+
+        window.restoreAnnouncementSignal = async (id) => {
+            const { error } = await supabase.from('announcements').update({ is_soft_deleted: false, is_published: true }).eq('id', id);
+            if (!error) {
+                triggerAdminToast("Signal telemetry wave re-published dynamically.");
+                executeLogisticalDataCompilation();
+            }
+        };
+
+        window.hardPurgeAnnouncementSignal = async (id) => {
+            if (!confirm("Execute destructive rewrite cascade? This completely clears the record item from database tracking tables along with matching comment logs!")) return;
+            const { error } = await supabase.from('announcements').delete().eq('id', id);
+            if (!error) {
+                triggerAdminToast("Broadcast data item purged permanently.");
+                executeLogisticalDataCompilation();
+            }
+        };
+
+        function setupUserRegistrySearchAndPagination() {
+            const searchInput = document.getElementById("client-user-search-input");
+            const searchBtn = document.getElementById("trigger-user-search-btn");
+
+            const executeFiltering = () => {
+                const searchString = searchInput.value.toLowerCase().trim();
+                if (!searchString) {
+                    filteredUsersCacheArray = [...globalUsersCacheArray];
+                } else {
+                    filteredUsersCacheArray = globalUsersCacheArray.filter(user => 
+                        (user.email && user.email.toLowerCase().includes(searchString)) ||
+                        (user.id && user.id.toLowerCase().includes(searchString)) ||
+                        (user.role && user.role.toLowerCase().includes(searchString))
+                    );
+                }
+                userCurrentPagePointer = 1;
+                renderPaginatedUserMatrix();
+            };
+
+            searchBtn.addEventListener("click", executeFiltering);
+            searchInput.addEventListener("keyup", (e) => { if (e.key === "Enter") executeFiltering(); });
+
+            document.getElementById("user-paginator-prev-trigger").addEventListener("click", () => {
+                if (userCurrentPagePointer > 1) {
+                    userCurrentPagePointer--;
+                    renderPaginatedUserMatrix();
+                }
+            });
+
+            document.getElementById("user-paginator-next-trigger").addEventListener("click", () => {
+                const maxPage = Math.ceil(filteredUsersCacheArray.length / userRowsPerPageConstraint) || 1;
+                if (userCurrentPagePointer < maxPage) {
+                    userCurrentPagePointer++;
+                    renderPaginatedUserMatrix();
+                }
+            });
+        }
+
+        function renderPaginatedUserMatrix() {
+            const tbody = document.getElementById("users-data-matrix-tbody");
+            tbody.innerHTML = "";
+
+            const totalRecords = filteredUsersCacheArray.length;
+            const maxPageCalculated = Math.ceil(totalRecords / userRowsPerPageConstraint) || 1;
+            
+            if (userCurrentPagePointer > maxPageCalculated) userCurrentPagePointer = maxPageCalculated;
+
+            document.getElementById("user-paginator-page-indicator").innerText = `Page Frame: ${userCurrentPagePointer} // ${maxPageCalculated} (Total Records: ${totalRecords})`;
+
+            if (totalRecords === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color: var(--text-muted)">No registered user profile records matched search query execution.</td></tr>`;
+                return;
+            }
+
+            const startIndex = (userCurrentPagePointer - 1) * userRowsPerPageConstraint;
+            const endIndex = Math.min(startIndex + userRowsPerPageConstraint, totalRecords);
+
+            for (let i = startIndex; i < endIndex; i++) {
+                const user = filteredUsersCacheArray[i];
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td><code>${user.id}</code></td>
+                    <td><strong>${escapeHTML(user.email)}</strong></td>
+                    <td><small>${new Date(user.created_at).toLocaleString()}</small></td>
+                    <td><span class="announcement-visibility-badge badge-state-published" style="font-size:0.7rem;">${escapeHTML(user.role || 'customer')}</span></td>
+                `;
+                tbody.appendChild(tr);
+            }
+        }
+
+        function renderAnalyticsChartSystem(ordersData) {
+            const ctx = document.getElementById('admin-analytics-chart-canvas');
+            if (!ctx) return;
+
+            if (activeAnalyticsChartInstance) {
+                activeAnalyticsChartInstance.destroy();
+            }
+
+            // Map tracking arrays parameters
+            const countsMap = { Pending: 0, Processing: 0, Delivered: 0, Archived: 0 };
+            ordersData.forEach(o => { if (countsMap[o.status] !== undefined) countsMap[o.status]++; });
+
+            activeAnalyticsChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Pending Manifests', 'Active Processing Lines', 'Delivered Consignments', 'Archived History Logs'],
+                    datasets: [{
+                        label: 'Logistical Load Balancer Queue Counts',
+                        data: [countsMap.Pending, countsMap.Processing, countsMap.Delivered, countsMap.Archived],
+                        backgroundColor: ['#f59e0b', '#2563eb', '#10b981', '#64748b'],
+                        borderWidth: 0,
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+                }
+            });
+        }
+
+        function triggerAdminToast(messageText) {
+            const toast = document.getElementById("admin-toast-layer");
+            if (!toast) return;
+            toast.innerText = messageText;
+            toast.classList.add("toast-visible");
+            setTimeout(() => toast.classList.remove("toast-visible"), 4000);
+        }
+
+        function escapeHTML(str) {
+            if (!str) return '';
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise User Operations Center Control Deck | Mwamini</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        .premium-dashboard-header-block {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1.5rem 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .user-identity-profile-badge-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .user-avatar-placeholder-circle {
+            width: 48px; height: 48px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent) 0%, #60a5fa 100%);
+            color: #ffffff; display: flex; align-items: center;
+            justify-content: center; font-weight: 800; font-size: 1.2rem;
+        }
+        .interactive-welcome-hero-banner {
+            background: linear-gradient(135deg, var(--accent) 0%, #1e3a8a 100%);
+            color: #ffffff; padding: 3rem; border-radius: var(--radius-md);
+            margin-bottom: 2.5rem; box-shadow: var(--shadow-lg);
+            position: relative; overflow: hidden;
+        }
+        .interactive-welcome-hero-banner h1 { color: #ffffff; font-size: 2.25rem; margin-bottom: 0.5rem; }
+        .interactive-welcome-hero-banner p { color: #d1d5db; font-size: 1.1rem; margin: 0; }
+        
+        .dashboard-two-tier-workspace-split {
+            display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-bottom: 3rem;
+        }
+        @media (max-width: 992px) {
+            .dashboard-two-tier-workspace-split { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dash-container" style="max-width: 1300px; margin: 2rem auto; padding: 0 1.5rem;">
+        
+        <div class="premium-dashboard-header-block">
+            <div class="user-identity-profile-badge-row">
+                <div class="user-avatar-placeholder-circle" id="user-avatar-initials-node">M</div>
+                <div>
+                    <h3 style="margin: 0; font-size: 1.1rem;" id="user-display-profile-email">loading-secure-identity@mwamini.com</h3>
+                    <p style="margin: 0; font-size: 0.8rem; text-transform: uppercase; font-weight: 700; tracking: 0.05em; color: var(--text-muted)">Verified Client Node Identity</p>
+                </div>
+            </div>
+            <div>
+                <button onclick="terminateUserSessionDeck()" class="btn btn-danger" style="padding: 0.6rem 1.2rem; font-size: 0.85rem;">
+                    Sign Out & Sever Session Link
+                </button>
+            </div>
+        </div>
+
+        <div class="interactive-welcome-hero-banner">
+            <h1>Welcome to MWAMINI Trading</h1>
+            <p>We are delighted to serve you with the finest selection of commodities.</p>
+        </div>
+
+        <div class="black-announcement-mainframe">
+            <h2>📢 Dynamic Announcement Room Mainframe Dashboard</h2>
+            <p style="color: #94a3b8; margin-top: -1.5rem; margin-bottom: 2rem; font-size: 0.95rem;">
+                System-wide institutional notices and market network operations streams published down from network admin centers.
+            </p>
+            <div id="dashboard-announcements-mainframe-root" class="announcement-broadcast-grid">
+                <p style="color: #64748b; text-align: center; padding: 2rem 0;">Synchronizing secure transaction channel waves stream tickers...</p>
+            </div>
+        </div>
+
+        <div class="interactive-form-container" style="padding: 2.5rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--border-color); padding-bottom: 0.75rem; margin-bottom: 1.5rem;">
+                <h2 style="margin: 0; border: none; padding: 0;">Your Active Freight Orders Cargo Logs</h2>
+                <span class="announcement-visibility-badge badge-state-published" style="font-size: 0.75rem;">Real-time Telemetry Active</span>
+            </div>
+            <p>Monitored shipping manifests matching verified destination parameters keys mapped to identity profiles.</p>
+            
+            <div id="dashboard-client-orders-registry-root">
+                <p style="color: var(--text-muted);">Polling distributed transit server database records items matrix lines...</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="dashboard-toast-layer" class="system-toast-layer"></div>
+
+    <script>
+        /**
+         * ====================================================================================
+         * MWAMINI HIGH PERFORMANCE CLIENT INTERACTION CONTROL DASHBOARD PLATFORM CODING
+         * ====================================================================================
+         */
+        const supabase = window.supabase;
+        let localClientProfileEmail = null;
+        let localClientProfileId = null;
+
+        document.addEventListener("DOMContentLoaded", async () => {
+            if (!supabase) {
+                executeTerminalFallbackBreakout("Framework configuration load compromise: Missing global database providers runtime tokens.");
+                return;
+            }
+
+            // Inspect and assert token validity
+            const { data: { session }, error: sessionErr } = await supabase.auth.getSession();
+            if (sessionErr || !session) {
+                window.location.replace("login.html");
+                return;
+            }
+
+            // Capture authenticated identity tags
+            localClientProfileEmail = session.user.email;
+            localClientProfileId = session.user.id;
+
+            // Update profile metadata layout nodes
+            document.getElementById("user-display-profile-email").innerText = localClientProfileEmail;
+            if (localClientProfileEmail) {
+                document.getElementById("user-avatar-initials-node").innerText = localClientProfileEmail.charAt(0).toUpperCase();
+            }
+
+            // Trigger data load routines
+            await executeDynamicClientPayloadFetch();
+            initializeDashboardRealtimeSyncChannel();
+        });
+
+        async function executeDynamicClientPayloadFetch() {
+            await Promise.all([
+                pullClientFreightOrdersTelemetryRegistry(),
+                compileDynamicDashboardAnnouncementsRoom()
+            ]);
+        }
+
+        async function pullClientFreightOrdersTelemetryRegistry() {
+            const container = document.getElementById("dashboard-client-orders-registry-root");
+            try {
+                const { data, error } = await supabase
+                    .from('orders')
+                    .select('*')
+                    .eq('customer_email', localClientProfileEmail)
+                    .order('created_at', { ascending: false });
+
+                if (error) throw error;
+
+                if (!data || data.length === 0) {
+                    container.innerHTML = `
+                        <div style="text-align:center; padding: 3rem 1rem; border: 1px dashed var(--border-color); border-radius:var(--radius-sm); margin-top:1.5rem;">
+                            <p style="margin:0; font-weight:600; color:var(--text-muted);">No active freight lines or manifest orders mapped onto configuration target token strings.</p>
+                            <a href="index.html#marketplace-directory" class="btn btn-primary" style="margin-top:1rem; padding: 0.5rem 1rem; font-size:0.85rem;">Initialize New Commodity Cargo Load</a>
+                        </div>
+                    `;
+                    return;
+                }
+
+                let htmlContentString = `
+                    <table class="admin-data-matrix-table" style="margin-top: 1.5rem;">
+                        <thead>
+                            <tr>
+                                <th>Cargo Specification Material</th>
+                                <th>Allocated Capacity Quantities</th>
+                                <th>Port Terminal Destination Match</th>
+                                <th>Operational Progress Metrics</th>
+                                <th>Chronology Date Stamp</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+
+                data.forEach(order => {
+                    let routingClass = "badge-state-draft";
+                    if (order.status === 'Processing') routingClass = "badge-state-published";
+                    if (order.status === 'Delivered') routingClass = "badge-state-published";
+                    if (order.status === 'Archived') routingClass = "badge-state-archived";
+
+                    htmlContentString += `
+                        <tr>
+                            <td><strong>${escapeHTML(order.product_title)}</strong></td>
+                            <td><code>${order.quantity} Units</code></td>
+                            <td>${escapeHTML(order.location)}</td>
+                            <td><span class="announcement-visibility-badge ${routingClass}">${order.status}</span></td>
+                            <td><small>${new Date(order.created_at).toLocaleString()}</small></td>
+                        </tr>
+                    `;
+                });
+
+                htmlContentString += `</tbody></table>`;
+                container.innerHTML = htmlContentString;
+
+            } catch (err) {
+                container.innerHTML = `<p style="color:var(--danger); font-weight:700;">Exception processing cargo log manifests lines metrics pipelines.</p>`;
+            }
+        }
+
+        async function compileDynamicDashboardAnnouncementsRoom() {
+            const root = document.getElementById("dashboard-announcements-mainframe-root");
+            try {
+                const { data, error } = await supabase
+                    .from('announcements')
+                    .select('*')
+                    .eq('is_published', true)
+                    .eq('is_soft_deleted', false)
+                    .order('created_at', { ascending: false });
+
+                if (error || !data || data.length === 0) {
+                    root.innerHTML = `<p style="color:#64748b; text-align:center; padding:2rem 0; width:100%;">No broadcast notices or dispatches active on data buses.</p>`;
+                    return;
+                }
+
+                root.innerHTML = "";
+
+                for (const item of data) {
+                    let userHasLikedMarker = false;
+                    const { data: likeCheck } = await supabase
+                        .from('announcement_likes')
+                        .select('id')
+                        .eq('announcement_id', item.id)
+                        .eq('user_id', localClientProfileId)
+                        .maybeSingle();
+                    if (likeCheck) userHasLikedMarker = true;
+
+                    const { data: commentsArray } = await supabase
+                        .from('announcement_comments')
+                        .select('*')
+                        .eq('announcement_id', item.id)
+                        .order('created_at', { ascending: true });
+
+                    const card = document.createElement("div");
+                    card.className = "announcement-broadcast-card";
+
+                    let mediaBlock = "";
+                    if (item.image_url) {
+                        mediaBlock = `<div class="announcement-media-wrapper"><img src="${item.image_url}" alt="Payload Asset Source"></div>`;
+                    }
+
+                    let commentsHTML = "";
+                    if (commentsArray && commentsArray.length > 0) {
+                        commentsArray.forEach(c => {
+                            const isOwnComment = c.user_id === localClientProfileId;
+                            commentsHTML += `
+                                <div class="comment-bubble-node">
+                                    <div class="comment-bubble-header">
+                                        <span class="comment-author-tag">${escapeHTML(c.user_email)}</span>
+                                        <span class="comment-date-tag">${new Date(c.created_at).toLocaleDateString()}</span>
+                                    </div>
+                                    <div class="comment-payload-string" id="dash-comment-string-${c.id}">${escapeHTML(c.comment_text)}</div>
+                                    ${isOwnComment ? `
+                                        <div class="comment-action-row">
+                                            <button class="comment-mini-btn" onclick="modifyDashboardCommentNode('${c.id}')">Modify</button>
+                                            <button class="comment-mini-btn delete-trigger" onclick="eraseDashboardCommentNode('${c.id}')">Erase</button>
+                                        </div>
+                                    ` : ''}
+                                </div>
+                            `;
+                        });
+                    } else {
+                        commentsHTML = `<p style="font-size:0.85rem; color:#4b5563; text-align:center; margin:0;">No technical responses submitted on this node index thread context line.</p>`;
+                    }
+
+                    card.innerHTML = `
+                        ${mediaBlock}
+                        <div class="announcement-payload-body">
+                            <div class="announcement-header-meta">
+                                <div class="announcement-author-info">🛡️ ${escapeHTML(item.author_name)}</div>
+                                <div class="announcement-timestamp-label">${new Date(item.created_at).toLocaleString()}</div>
+                            </div>
+                            <h3 style="color:#ffffff; margin:0; font-size:1.35rem;">${escapeHTML(item.title)}</h3>
+                            <div class="announcement-body-text">${escapeHTML(item.content)}</div>
+                            
+                            <div class="announcement-engagement-dock">
+                                <button class="reaction-trigger-btn ${userHasLikedMarker ? 'user-has-liked' : ''}" onclick="dispatchDashboardReactionToggle('${item.id}', ${userHasLikedMarker})">
+                                    👍 Verified Telemetry Logs (<span id="dash-like-counter-span-${item.id}">${item.likes_cached_count}</span>)
+                                </button>
+                                <span style="font-size:0.9rem; color:#6b7280; font-weight:600;">💬 Forum Thread Nodes (${item.comments_cached_count})</span>
+                            </div>
+                        </div>
+                        
+                        <div class="discussion-forum-shell">
+                            <div class="discussion-feed-timeline">${commentsHTML}</div>
+                            <div class="comment-composition-engine">
+                                <input type="text" id="dash-forum-input-field-${item.id}" placeholder="Input documentation or validation response notes items...">
+                                <button class="btn btn-primary" onclick="submitDashboardCommentPipeline('${item.id}')" style="padding:0.5rem 1rem; font-size:0.85rem; border-radius:4px;">Transmit Note</button>
+                            </div>
+                        </div>
+                    `;
+                    root.appendChild(card);
+                }
+
+            } catch (err) {
+                console.error("Critical interruption running user dashboard rendering cycles:", err);
+            }
+        }
+
+        window.dispatchDashboardReactionToggle = async (announceId, currentHasLikedState) => {
+            if (currentHasLikedState) {
+                const { error } = await supabase.from('announcement_likes').delete().eq('announcement_id', announceId).eq('user_id', localClientProfileId);
+                if (!error) {
+                    triggerDashboardToast("Reaction signature detached.");
+                    await compileDynamicDashboardAnnouncementsRoom();
+                }
+            } else {
+                const { error } = await supabase.from('announcement_likes').insert([{ announcement_id: announceId, user_id: localClientProfileId }]);
+                if (!error) {
+                    triggerDashboardToast("Reaction telemetry token written.");
+                    await compileDynamicDashboardAnnouncementsRoom();
+                } else {
+                    triggerDashboardToast("Failed to write link signature.");
+                }
+            }
+        };
+
+        window.submitDashboardCommentPipeline = async (announceId) => {
+            const input = document.getElementById(`dash-forum-input-field-${announceId}`);
+            const commentText = input.value.trim();
+            if (!commentText) {
+                triggerDashboardToast("Validation Error: Verification text string configurations cannot be empty.");
+                return;
+            }
+
+            const { error } = await supabase.from('announcement_comments').insert([{
+                announcement_id: announceId,
+                user_id: localClientProfileId,
+                user_email: localClientProfileEmail,
+                comment_text: commentText
+            }]);
+
+            if (!error) {
+                triggerDashboardToast("Verification documentation node logged.");
+                input.value = "";
+                await compileDynamicDashboardAnnouncementsRoom();
+            } else {
+                triggerDashboardToast("Failed to route comment payload to tables logs.");
+            }
+        };
+
+        window.modifyDashboardCommentNode = async (commentId) => {
+            const currentText = document.getElementById(`dash-comment-string-${commentId}`).innerText;
+            const updatedText = prompt("Revise parameter validation payload text string entry:", currentText);
+            if (!updatedText || updatedText.trim() === currentText) return;
+
+            const { error } = await supabase.from('announcement_comments').update({ comment_text: updatedText.trim() }).eq('id', commentId);
+            if (!error) {
+                triggerDashboardToast("Thread node verification comment updated.");
+                await compileDynamicDashboardAnnouncementsRoom();
+            }
+        };
+
+        window.eraseDashboardCommentNode = async (commentId) => {
+            if (!confirm("Erase target documentation timeline parameter node?")) return;
+            const { error } = await supabase.from('announcement_comments').delete().eq('id', commentId);
+            if (!error) {
+                triggerDashboardToast("Thread parameters timeline component purged.");
+                await compileDynamicDashboardAnnouncementsRoom();
+            }
+        };
+
+        function initializeDashboardRealtimeSyncChannel() {
+            supabase.channel('user-mainframe-realtime-telemetry-sync')
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'orders', filter: `customer_email=eq.${localClientProfileEmail}` }, () => {
+                    triggerDashboardToast("Real-time orders manifest transformation synced.");
+                    pullClientFreightOrdersTelemetryRegistry();
+                })
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'announcements' }, () => {
+                    triggerDashboardToast("Global distribution network channel update pulled.");
+                    compileDynamicDashboardAnnouncementsRoom();
+                })
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'announcement_comments' }, () => {
+                    compileDynamicDashboardAnnouncementsRoom();
+                })
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'announcement_likes' }, () => {
+                    compileDynamicDashboardAnnouncementsRoom();
+                })
+                .subscribe();
+        }
+
+        function triggerDashboardToast(messageText) {
+            const toast = document.getElementById("dashboard-toast-layer");
+            if (!toast) return;
+            toast.innerText = messageText;
+            toast.classList.add("toast-visible");
+            setTimeout(() => toast.classList.remove("toast-visible"), 4000);
+        }
+
+        function executeTerminalFallbackBreakout(errorString) {
+            console.error(errorString);
+            alert(errorString);
+        }
+
+        function escapeHTML(str) {
+            if (!str) return '';
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        async function terminateUserSessionDeck() {
+            await supabase.auth.signOut();
+            window.location.replace("index.html");
+        }
+    </script>
+</body>
+</html>

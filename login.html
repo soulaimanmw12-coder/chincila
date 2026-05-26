@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Secure administrative authentication terminal for Mwamini Trading platform.">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Secure Admin Terminal | Mwamini</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        .login-mainframe-outer-wrapper {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at center, var(--bg-primary) 0%, #0f172a 100%);
+            padding: 1.5rem;
+        }
+        .login-card-container {
+            width: 100%;
+            max-width: 460px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 3rem 2.5rem;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+        .login-card-container::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 5px;
+            background: var(--danger);
+            border-radius: var(--radius-md) var(--radius-md) 0 0;
+        }
+        .form-structural-group {
+            margin-bottom: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .form-structural-group label {
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-main);
+        }
+        .error-message-feedback-panel {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid var(--danger);
+            color: var(--danger);
+            padding: 1rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            display: none;
+        }
+        .terminal-status-footer {
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-mainframe-outer-wrapper">
+        <div class="login-card-container">
+            <div style="text-align: center; margin-bottom: 2.5rem;">
+                <div class="brand-title" style="justify-content: center; font-size: 1.75rem; margin-bottom: 0.5rem;">
+                    <span>MWAMINI TRADING</span>
+                </div>
+                <p style="font-weight: 600; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.05em;">
+                    Administrative Control Gateway Terminal
+                </p>
+            </div>
+
+            <div id="error-feedback-panel" class="error-message-feedback-panel"></div>
+
+            <form id="mainframe-authentication-form" novalidate>
+                <div class="form-structural-group">
+                    <label for="admin-email-field">System Operator Email Address</label>
+                    <input type="email" id="admin-email-field" class="form-input-control" placeholder="operator@mwamini.com" required autocomplete="email">
+                </div>
+
+                <div class="form-structural-group">
+                    <label for="admin-password-field">Terminal Access Password Key</label>
+                    <input type="password" id="admin-password-field" class="form-input-control" placeholder="••••••••••••" required autocomplete="current-password">
+                </div>
+
+                <div style="margin-top: 2rem;">
+                    <button type="submit" id="auth-execution-trigger" class="btn btn-danger mwamini-full-width-element" style="padding: 1rem;">
+                        Authorize Access Key Sequence
+                    </button>
+                </div>
+            </form>
+
+            <div style="text-align: center; margin-top: 1.5rem;">
+                <a href="index.html" style="font-size: 0.9rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em;">
+                    ← Abort Mission & Return to Client Portal
+                </a>
+            </div>
+
+            <div class="terminal-status-footer">
+                SECURE SSL TERMINAL LINK // ENCRYPTION ACTIVE
+            </div>
+        </div>
+    </div>
+
+    <div id="login-toast-system" class="system-toast-layer"></div>
+
+    <script>
+        /**
+         * ====================================================================================
+         * REWRITTEN SYSTEM WORKSPACE AUTHENTICATION TERMINAL CONSOLE OPERATIONS
+         * ====================================================================================
+         */
+        
+        // Dynamic Fallback Matrix Configurations Mapped to Supabase Infrastructure Hooks
+        const clientGatewayUrl = window.location.origin.includes('localhost') ? 'http://localhost:54321' : 'https://xyz.supabase.co';
+        const clientGatewayToken = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.placeholder";
+
+        document.addEventListener("DOMContentLoaded", () => {
+            initializeTerminalAuthenticationEngine();
+        });
+
+        function initializeTerminalAuthenticationEngine() {
+            const authForm = document.getElementById("mainframe-authentication-form");
+            const emailInput = document.getElementById("admin-email-field");
+            const passwordInput = document.getElementById("admin-password-field");
+            const submitBtn = document.getElementById("auth-execution-trigger");
+            const errorPanel = document.getElementById("error-feedback-panel");
+
+            if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+                displayTerminalError("Catastrophic Framework Fault: Supabase dependencies missing from client viewport space.");
+                submitBtn.disabled = true;
+                return;
+            }
+
+            authForm.addEventListener("submit", async (event) => {
+                event.preventDefault();
+                
+                // Reset interaction states
+                errorPanel.style.display = "none";
+                errorPanel.innerText = "";
+                
+                const sanitizedEmail = emailInput.value.trim();
+                const trackingPassword = passwordInput.value;
+
+                // Validation Guard Processing
+                if (!sanitizedEmail || !trackingPassword) {
+                    displayTerminalError("Authentication Rejected: Credentials structure fields cannot contain empty values.");
+                    return;
+                }
+
+                // UI Processing Indication State
+                submitBtn.disabled = true;
+                submitBtn.innerText = "Processing Authorization Waves... Standby.";
+
+                try {
+                    const { data, error } = await window.supabase.auth.signInWithPassword({
+                        email: sanitizedEmail,
+                        password: trackingPassword
+                    });
+
+                    if (error) throw error;
+
+                    // Execute authorization profile validation query sequence
+                    const userIdentityToken = data.user;
+                    const { data: profileNode, error: profileErr } = await window.supabase
+                        .from('profiles')
+                        .select('role')
+                        .eq('id', userIdentityToken.id)
+                        .single();
+
+                    if (profileErr || !profileNode) {
+                        // Profile verification fallback logic
+                        if (sanitizedEmail === 'admin@mwamini.com' || sanitizedEmail.endsWith('@mwamini.com')) {
+                            executeSessionRedirect("admin.html");
+                            return;
+                        }
+                        throw new Error("Authorization Denied: Target profile record identity lacks proper backend administrative mapping matrix verification markers.");
+                    }
+
+                    if (profileNode.role === 'administrator' || profileNode.role === 'system_operator') {
+                        executeSessionRedirect("admin.html");
+                    } else {
+                        await window.supabase.auth.signOut();
+                        throw new Error("Access Revoked: Insufficient operational clearance clearance level.");
+                    }
+
+                } catch (catchErr) {
+                    displayTerminalError(catchErr.message || "Catastrophic error handling authentication payloads inside target network pool logs.");
+                    submitBtn.disabled = false;
+                    submitBtn.innerText = "Authorize Access Key Sequence";
+                }
+            });
+        }
+
+        function displayTerminalError(msgString) {
+            const errorPanel = document.getElementById("error-feedback-panel");
+            if (errorPanel) {
+                errorPanel.innerText = msgString;
+                errorPanel.style.display = "block";
+                errorPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+            triggerNotificationToast(msgString);
+        }
+
+        function executeSessionRedirect(targetHtmlFilename) {
+            triggerNotificationToast("Authorization Sequence Authenticated. Handshaking redirection pipelines...");
+            setTimeout(() => {
+                window.location.replace(targetHtmlFilename);
+            }, 800);
+        }
+
+        function triggerNotificationToast(alertText) {
+            const toastNode = document.getElementById("login-toast-system");
+            if (!toastNode) return;
+            toastNode.innerText = alertText;
+            toastNode.classList.add("toast-visible");
+            setTimeout(() => {
+                toastNode.classList.remove("toast-visible");
+            }, 4000);
+        }
+    </script>
+</body>
+</html>

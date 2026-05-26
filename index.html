@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="description" content="Mwamini Trading Portal - Trusted Global Supply Chain Logistics Management System.">
+    <meta name="theme-color" content="#1e3a8a">
+    <title>Mwamini Trading Portal // Enterprise Marketplace</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        .hero-section-runway {
+            background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+            color: #ffffff;
+            padding: 5rem 10%;
+            text-align: center;
+            position: relative;
+        }
+        .public-marketplace-showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            padding: 3rem 10%;
+        }
+        .commodity-showcase-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition-smooth);
+        }
+        .commodity-showcase-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+        .commodity-image-container {
+            width: 100%;
+            height: 200px;
+            background: #e2e8f0;
+            overflow: hidden;
+        }
+        .commodity-image-container img {
+            width: 100%; height: 100%; object-fit: cover;
+        }
+        .order-dispatch-flyout-modal {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0; pointer-events: none;
+            transition: var(--transition-smooth);
+        }
+        .order-dispatch-flyout-modal.modal-active-state {
+            opacity: 1; pointer-events: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand-title">
+            <span>MWAMINI TRADING PORTAL</span>
+        </div>
+        <nav style="display: flex; gap: 1.5rem; align-items: center;">
+            <a href="#marketplace-directory" style="font-weight: 700; text-transform: uppercase; font-size: 0.85rem;">Commodities Directory</a>
+            <a href="dashboard.html" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">Customer Control Deck</a>
+            <a href="login.html" class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">Operator Portal</a>
+        </nav>
+    </header>
+
+    <section class="hero-section-runway">
+        <h1 style="color: #ffffff; font-size: 3.25rem; margin-bottom: 1rem;">Trusted Global Logistics & Commodity Trading Channel</h1>
+        <p style="color: #94a3b8; font-size: 1.25rem; max-width: 800px; margin: 0 auto 2rem auto;">
+            Connecting institutional buyers with verified premium supply arrays instantly over verified security distribution layers.
+        </p>
+        <a href="#marketplace-directory" class="btn btn-primary" style="padding: 1rem 2rem; font-size: 1rem; border-radius: 30px;">
+            Scan Active Cargo Registry
+        </a>
+    </section>
+
+    <section class="dash-container" style="padding: 0 5%;">
+        <div class="black-announcement-mainframe">
+            <h2>📢 Live Operations & Network Dispatches</h2>
+            <div id="dynamic-public-announcements-root" class="announcement-broadcast-grid">
+                <p style="color: #64748b; text-align: center;">Mapping active real-time operational broadcasts signal vectors...</p>
+            </div>
+        </div>
+    </section>
+
+    <main id="marketplace-directory">
+        <div style="text-align: center; padding-top: 2rem;">
+            <h2>Premium Commodities Spot Market Manifest</h2>
+            <p>Real-time asset telemetry mapping wholesale availability arrays.</p>
+        </div>
+
+        <div id="public-commodities-showcase" class="public-marketplace-showcase-grid">
+            </div>
+    </main>
+
+    <div id="cargo-booking-transaction-modal" class="order-dispatch-flyout-modal">
+        <div class="interactive-form-container" style="width: 100%; max-width: 500px; margin: 1rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h3 id="modal-product-title-node">Initialize Cargo Line Manifest Entry</h3>
+                <button onclick="closeCargoBookingTransactionModal()" style="background:transparent; border:none; font-size:1.5rem; cursor:pointer; color: var(--text-muted)">&times;</button>
+            </div>
+            
+            <form id="cargo-manifest-submission-pipeline" style="display: flex; flex-direction: column; gap: 1.25rem;">
+                <input type="hidden" id="form-field-target-title">
+                
+                <div class="form-structural-group">
+                    <label>Your Registered Account Email</label>
+                    <input type="email" id="form-field-client-email" class="form-input-control" required placeholder="operative@example.com">
+                </div>
+
+                <div class="form-structural-group">
+                    <label>Full Legal Consignee Name</label>
+                    <input type="text" id="form-field-client-name" class="form-input-control" required placeholder="Mwamini Trader Node">
+                </div>
+
+                <div class="form-structural-group">
+                    <label>Cargo Loading Quantity Unit Allocation</label>
+                    <input type="number" id="form-field-order-qty" class="form-input-control" required min="1" value="1">
+                </div>
+
+                <div class="form-structural-group">
+                    <label>Discharge Destination Port Location</label>
+                    <input type="text" id="form-field-order-port" class="form-input-control" required placeholder="Port of Mombasa, Entry Pier 4">
+                </div>
+
+                <button type="submit" class="btn btn-primary mwamini-full-width-element" style="padding: 1rem;">
+                    Transmit Freight Line Dispatch Order
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div id="index-toast-system" class="system-toast-layer"></div>
+
+    <script>
+        /**
+         * ====================================================================================
+         * REWRITTEN CORE BACKEND PUBLIC CLIENT FACING PORTAL ENGINE CODES
+         * ====================================================================================
+         */
+        const supabase = window.supabase;
+        
+        // Local public static state fallback array caches to maintain design integrity safely
+        const fallbackCatalogProducts = [
+            { id: "p1", title: "Premium Long Grain Non-Basmati Rice", description: "Grade A double polished high density caloric agricultural shipments.", price: 620.00, image_url: "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=80", category: "Grains" },
+            { id: "p2", title: "Refined Non-Gmo Soybean Vegetable Oil", description: "Deodorized ultra pure containerized liquid logistics items.", price: 1150.00, image_url: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=600&q=80", category: "Edible Oils" },
+            { id: "p3", title: "Industrial Standard Yellow Feed Corn Maize", description: "High nutritional density bio fuel and feed grain stock allocations.", price: 410.00, image_url: "https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=600&q=80", category: "Grains" }
+        ];
+
+        document.addEventListener("DOMContentLoaded", async () => {
+            await compileDynamicMarketplaceCatalog();
+            await fetchLivePublicAnnouncements();
+            initializeRealtimePublicListeners();
+            setupOrderPipelineSubmission();
+        });
+
+        async function compileDynamicMarketplaceCatalog() {
+            const container = document.getElementById("public-commodities-showcase");
+            container.innerHTML = "";
+
+            let productsList = [...fallbackCatalogProducts];
+            try {
+                const { data, error } = await supabase.from('products').select('*').order('title', { ascending: true });
+                if (data && data.length > 0) {
+                    productsList = data;
+                }
+            } catch (err) {
+                console.warn("Using baseline operational catalog fallbacks.");
+            }
+
+            productsList.forEach(prod => {
+                const card = document.createElement("div");
+                card.className = "commodity-showcase-card";
+                card.innerHTML = `
+                    <div class="commodity-image-container">
+                        <img src="${prod.image_url || 'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=80'}" alt="${escapeHTML(prod.title)}">
+                    </div>
+                    <div style="padding: 1.5rem; display: flex; flex-direction: column; flex: 1; gap: 0.75rem;">
+                        <span class="announcement-visibility-badge badge-state-published" style="width:fit-content; font-size:0.7rem;">${escapeHTML(prod.category)}</span>
+                        <h3 style="font-size:1.15rem; margin:0;">${escapeHTML(prod.title)}</h3>
+                        <p style="font-size:0.9rem; margin:0; flex:1;">${escapeHTML(prod.description)}</p>
+                        <div style="display:flex; justify-content:between; align-items:center; margin-top:0.5rem; border-top: 1px solid var(--border-color); padding-top:0.75rem;">
+                            <span style="font-size:1.3rem; font-weight:800; color:var(--accent);">$${Number(prod.price).toFixed(2)} <span style="font-size:0.75rem; color:var(--text-muted)">/ MT</span></span>
+                            <button class="btn btn-primary" onclick="launchCargoBookingTransactionModal('${escapeHTML(prod.title)}')" style="padding: 0.5rem 1rem; font-size:0.8rem; border-radius:4px; margin-left:auto;">Initialize Load</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        async function fetchLivePublicAnnouncements() {
+            const root = document.getElementById("dynamic-public-announcements-root");
+            try {
+                // Fetch public active announcements along with embedded relational interactions
+                const { data, error } = await supabase
+                    .from('announcements')
+                    .select('*')
+                    .eq('is_published', true)
+                    .eq('is_soft_deleted', false)
+                    .order('created_at', { ascending: false });
+
+                if (error || !data || data.length === 0) {
+                    root.innerHTML = `<p style="color: #64748b; text-align: center; width:100%; padding:2rem 0;">No active log signals published on operational data networks at this sequence ticker index.</p>`;
+                    return;
+                }
+
+                root.innerHTML = "";
+                
+                // Track authenticated session parameter fields for handling local interaction triggers
+                const { data: { session } } = await supabase.auth.getSession();
+                const activeUserId = session ? session.user.id : null;
+
+                for (const item of data) {
+                    // Pull specific interaction arrays sequentially mapping unique compound parameters
+                    let userHasLikedMarker = false;
+                    if (activeUserId) {
+                        const { data: likeCheck } = await supabase
+                            .from('announcement_likes')
+                            .select('id')
+                            .eq('announcement_id', item.id)
+                            .eq('user_id', activeUserId)
+                            .maybeSingle();
+                        if (likeCheck) userHasLikedMarker = true;
+                    }
+
+                    const { data: commentsArray } = await supabase
+                        .from('announcement_comments')
+                        .select('*')
+                        .eq('announcement_id', item.id)
+                        .order('created_at', { ascending: true });
+
+                    const card = document.createElement("div");
+                    card.className = "announcement-broadcast-card";
+                    
+                    let mediaBlock = "";
+                    if (item.image_url) {
+                        mediaBlock = `<div class="announcement-media-wrapper"><img src="${item.image_url}" alt="Signal Resource Asset"></div>`;
+                    }
+
+                    let commentsHTML = "";
+                    if (commentsArray && commentsArray.length > 0) {
+                        commentsArray.forEach(c => {
+                            const isOwnComment = activeUserId && c.user_id === activeUserId;
+                            commentsHTML += `
+                                <div class="comment-bubble-node">
+                                    <div class="comment-bubble-header">
+                                        <span class="comment-author-tag">${escapeHTML(c.user_email)}</span>
+                                        <span class="comment-date-tag">${new Date(c.created_at).toLocaleDateString()}</span>
+                                    </div>
+                                    <div class="comment-payload-string" id="comment-string-${c.id}">${escapeHTML(c.comment_text)}</div>
+                                    ${isOwnComment ? `
+                                        <div class="comment-action-row">
+                                            <button class="comment-mini-btn" onclick="triggerInlineCommentModification('${c.id}', '${item.id}')">Modify</button>
+                                            <button class="comment-mini-btn delete-trigger" onclick="triggerCommentEraseSequence('${c.id}', '${item.id}')">Erase</button>
+                                        </div>
+                                    ` : ''}
+                                </div>
+                            `;
+                        });
+                    } else {
+                        commentsHTML = `<p style="font-size:0.85rem; color:#4b5563; text-align:center; margin:0;">No technical validations compiled on this stream index thread.</p>`;
+                    }
+
+                    card.innerHTML = `
+                        ${mediaBlock}
+                        <div class="announcement-payload-body">
+                            <div class="announcement-header-meta">
+                                <div class="announcement-author-info">🛡️ ${escapeHTML(item.author_name)}</div>
+                                <div class="announcement-timestamp-label">${new Date(item.created_at).toLocaleString()}</div>
+                            </div>
+                            <h3 style="color:#ffffff; margin:0; font-size:1.4rem;">${escapeHTML(item.title)}</h3>
+                            <div class="announcement-body-text">${escapeHTML(item.content)}</div>
+                            
+                            <div class="announcement-engagement-dock">
+                                <button class="reaction-trigger-btn ${userHasLikedMarker ? 'user-has-liked' : ''}" onclick="toggleSignalReactionSequence('${item.id}', ${userHasLikedMarker})">
+                                    👍 Verified Telemetry Logs (<span id="like-counter-span-${item.id}">${item.likes_cached_count}</span>)
+                                </button>
+                                <span style="font-size:0.9rem; color:#6b7280; font-weight:600;">💬 Forum Thread Nodes (${item.comments_cached_count})</span>
+                            </div>
+                        </div>
+                        
+                        <div class="discussion-forum-shell">
+                            <div class="discussion-feed-timeline">${commentsHTML}</div>
+                            <div class="comment-composition-engine">
+                                <input type="text" id="forum-input-field-${item.id}" placeholder="${activeUserId ? 'Input validation notes text...' : 'Sign into customer control deck to link notes...'}">
+                                <button class="btn btn-primary" onclick="submitForumCommentPipeline('${item.id}')" style="padding:0.5rem 1rem; font-size:0.85rem; border-radius:4px;" ${activeUserId ? '' : 'disabled'}>Submit</button>
+                            </div>
+                        </div>
+                    `;
+                    root.appendChild(card);
+                }
+
+            } catch (err) {
+                console.error("Public announcement fetch cycle interruption:", err);
+            }
+        }
+
+        window.launchCargoBookingTransactionModal = (productTitle) => {
+            document.getElementById("modal-product-title-node").innerText = `Initialize Manifest: ${productTitle}`;
+            document.getElementById("form-field-target-title").value = productTitle;
+            document.getElementById("cargo-booking-transaction-modal").classList.add("modal-active-state");
+            
+            // Auto populate field variables if user authenticated
+            supabase.auth.getSession().then(({data:{session}}) => {
+                if(session && session.user) {
+                    document.getElementById("form-field-client-email").value = session.user.email;
+                }
+            });
+        };
+
+        window.closeCargoBookingTransactionModal = () => {
+            document.getElementById("cargo-booking-transaction-modal").classList.remove("modal-active-state");
+            document.getElementById("cargo-manifest-submission-pipeline").reset();
+        };
+
+        function setupOrderPipelineSubmission() {
+            const form = document.getElementById("cargo-manifest-submission-pipeline");
+            form.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                
+                const email = document.getElementById("form-field-client-email").value.trim();
+                const name = document.getElementById("form-field-client-name").value.trim();
+                const qty = parseInt(document.getElementById("form-field-order-qty").value);
+                const location = document.getElementById("form-field-order-port").value.trim();
+                const title = document.getElementById("form-field-target-title").value;
+
+                // Resolve explicit public mapping user variables profile parameters keys
+                let mappedUserId = null;
+                const { data: profile } = await supabase.from('profiles').select('id').eq('email', email).maybeSingle();
+                if (profile) mappedUserId = profile.id;
+
+                const { error } = await supabase.from('orders').insert([{
+                    customer_user_id: mappedUserId,
+                    customer_email: email,
+                    customer_name: name,
+                    product_title: title,
+                    quantity: qty,
+                    location: location,
+                    status: 'Pending'
+                }]);
+
+                if (!error) {
+                    triggerNotificationToast("Cargo manifest transmitted to operations queue matrix. Complete authentication signup sequence to track live updates.");
+                    closeCargoBookingTransactionModal();
+                } else {
+                    triggerNotificationToast("Transmission Exception Interruption: " + error.message);
+                }
+            });
+        }
+
+        window.toggleSignalReactionSequence = async (announceId, currentHasLikedState) => {
+            const { data: { session } } = await supabase.auth.getSession();
+            if (!session) {
+                triggerNotificationToast("Access Denied: Authentication session state required to register network telemetry responses.");
+                return;
+            }
+
+            const uid = session.user.id;
+            if (currentHasLikedState) {
+                // Delete transaction row elements
+                const { error } = await supabase.from('announcement_likes').delete().eq('announcement_id', announceId).eq('user_id', uid);
+                if (!error) {
+                    triggerNotificationToast("Reaction trace unlinked.");
+                    await fetchLivePublicAnnouncements();
+                }
+            } else {
+                // Push interaction matrix parameters
+                const { error } = await supabase.from('announcement_likes').insert([{ announcement_id: announceId, user_id: uid }]);
+                if (!error) {
+                    triggerNotificationToast("Reaction signature verified down onto system nodes.");
+                    await fetchLivePublicAnnouncements();
+                } else {
+                    triggerNotificationToast("Reaction registration duplicated or tracking failure.");
+                }
+            }
+        };
+
+        window.submitForumCommentPipeline = async (announceId) => {
+            const input = document.getElementById(`forum-input-field-${announceId}`);
+            const commentText = input.value.trim();
+            if (!commentText) {
+                triggerNotificationToast("Validation Interruption: Comment strings cannot be submitted empty.");
+                return;
+            }
+
+            const { data: { session } } = await supabase.auth.getSession();
+            if (!session) return;
+
+            const { error } = await supabase.from('announcement_comments').insert([{
+                announcement_id: announceId,
+                user_id: session.user.id,
+                user_email: session.user.email,
+                comment_text: commentText
+            }]);
+
+            if (!error) {
+                triggerNotificationToast("Verification notes logged down timeline parameters.");
+                input.value = "";
+                await fetchLivePublicAnnouncements();
+            } else {
+                triggerNotificationToast("Fault submitting verification text parameters.");
+            }
+        };
+
+        window.triggerInlineCommentModification = async (commentId, announceId) => {
+            const currentStringText = document.getElementById(`comment-string-${commentId}`).innerText;
+            const updatedStringText = prompt("Revise parameter validation payload text string entry:", currentStringText);
+            if (!updatedStringText || updatedStringText.trim() === currentStringText) return;
+
+            const { error } = await supabase.from('announcement_comments').update({ comment_text: updatedStringText.trim() }).eq('id', commentId);
+            if (!error) {
+                triggerNotificationToast("Thread timeline parameter node string overwritten successfully.");
+                await fetchLivePublicAnnouncements();
+            }
+        };
+
+        window.triggerCommentEraseSequence = async (commentId, announceId) => {
+            if (!confirm("Erase target documentation timeline parameter node?")) return;
+            const { error } = await supabase.from('announcement_comments').delete().eq('id', commentId);
+            if (!error) {
+                triggerNotificationToast("Thread timeline node tracking footprint wiped.");
+                await fetchLivePublicAnnouncements();
+            }
+        };
+
+        function initializeRealtimePublicListeners() {
+            supabase.channel('public-catalog-realtime-matrix')
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'products' }, () => compileDynamicMarketplaceCatalog())
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'announcements' }, () => fetchLivePublicAnnouncements())
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'announcement_comments' }, () => fetchLivePublicAnnouncements())
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'announcement_likes' }, () => fetchLivePublicAnnouncements())
+                .subscribe();
+        }
+
+        function triggerNotificationToast(textString) {
+            const toast = document.getElementById("index-toast-system");
+            if (!toast) return;
+            toast.innerText = textString;
+            toast.classList.add("toast-visible");
+            setTimeout(() => toast.classList.remove("toast-visible"), 4000);
+        }
+
+        function escapeHTML(str) {
+            if (!str) return '';
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>
